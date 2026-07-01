@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual Environment
+backend/venv/
+
+# VS Code
+.vscode/
+
+# Environment variables
+.env
+
+# Vector Database
+chroma_db/
+
+# Cloned repositories
+repos/
+
+# OS files
+.DS_Store
+Thumbs.db
