@@ -1,5 +1,6 @@
 from rag.retriever import RepositoryRetriever
 from langchain_core.prompts import PromptTemplate
+from llm.gemini_client import GeminiClient
 
 
 class RAGPipeline:
@@ -10,6 +11,8 @@ class RAGPipeline:
     def __init__(self):
 
         self.retriever = RepositoryRetriever()
+
+        self.llm = GeminiClient()
 
         self.prompt_template = PromptTemplate(
             input_variables=[
@@ -93,3 +96,22 @@ class RAGPipeline:
         )
 
         return prompt
+
+    def ask(
+        self,
+        question: str,
+    ) -> str:
+        """
+        Answers a repository question using RAG.
+        """
+
+        documents = self.retriever.retrieve(question)
+
+        prompt = self.build_prompt(
+            question,
+            documents,
+        )
+
+        answer = self.llm.generate(prompt)
+
+        return answer
