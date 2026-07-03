@@ -1,0 +1,26 @@
+from langchain_huggingface import HuggingFaceEmbeddings
+
+
+class EmbeddingService:
+    """
+    Handles embedding generation for repository chunks.
+    """
+
+    def __init__(self):
+
+        self.embedding_model = HuggingFaceEmbeddings(
+            model_name="BAAI/bge-small-en-v1.5",
+            model_kwargs={
+                "device": "cpu"
+            },
+            encode_kwargs={
+                "normalize_embeddings": True
+            }
+        )
+
+    def get_embedding_model(self):
+        """
+        Returns the embedding model.
+        """
+
+        return self.embedding_model

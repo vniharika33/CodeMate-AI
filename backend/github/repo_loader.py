@@ -32,8 +32,8 @@ class RepositoryLoader:
         destination = self.repos_dir / repo_name
 
         if destination.exists():
-            print(f"{repo_name} already exists. Removing old copy...")
-            shutil.rmtree(destination)
+            print("Repository already exists.")
+            return destination
 
         print(f"Cloning {repo_name}...")
 
