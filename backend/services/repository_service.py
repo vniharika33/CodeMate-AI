@@ -37,8 +37,6 @@ class RepositoryService:
 
         chunks = self.chunker.chunk(documents)
 
-        chunks = chunks[:500]
-
         print(f"Created {len(chunks)} chunks.")
 
         print("Clearing old vector database...")

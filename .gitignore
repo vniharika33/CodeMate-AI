@@ -1,23 +1,32 @@
+# Virtual Environment
+venv/
+.venv/
+
 # Python
 __pycache__/
 *.py[cod]
 *.pyo
 
-# Virtual Environment
-backend/venv/
+# Environment Variables
+.env
+
+# ChromaDB
+backend/chroma_db/
+chroma_db/
+
+# Cloned repositories
+backend/repos/
+
+# Streamlit
+.streamlit/
 
 # VS Code
 .vscode/
 
-# Environment variables
-.env
-
-# Vector Database
-chroma_db/
-
-# Cloned repositories
-repos/
-
-# OS files
+# OS
 .DS_Store
 Thumbs.db
+
+# Logs
+*.log
+repos/

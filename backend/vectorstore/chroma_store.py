@@ -5,6 +5,9 @@ from langchain_core.documents import Document
 from langchain_huggingface import HuggingFaceEmbeddings
 from tqdm import tqdm
 
+import shutil
+from pathlib import Path
+
 
 class ChromaStore:
     """
@@ -67,5 +70,11 @@ class ChromaStore:
         )
 
     def clear(self):
+        """
+        Completely removes the persisted Chroma database.
+        """
 
-        self.vector_store.delete_collection()
+        db_path = Path("../chroma_db")
+
+        if db_path.exists():
+            shutil.rmtree(db_path)
